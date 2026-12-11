@@ -1,0 +1,28 @@
+
+{% extends 'polls/base.html' %}
+
+{% block title %}Vote{% endblock %}
+
+{% block content %}
+
+<h2>{{ poll.question }}</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Submit Vote
+    </button>
+
+</form>
+
+{% if already_voted %}
+    <p class="text-danger mt-3">
+        You have already voted in this poll.
+    </p>
+{% endif %}
+
+{% endblock %}
